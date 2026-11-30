@@ -14,10 +14,10 @@ In release builds like Morphe Manager `v2.8.0`, `RootInstaller.isDeviceRooted()`
 ## Build
 
 ```bash
-./build.sh
+./gradlew exportApk
 ```
 
-Requires Android SDK Build-Tools `37.0.0` and `android-37.2` platform (`MorpheRootFix.apk` is signed with a local `debug.keystore` generated on first build). Note that Xposed API stubs in `stubs/` are compile-only and excluded from `classes.dex` so Vector/LSPosed bridges load `IXposedHookLoadPackage` against the framework's `IXposedMod`.
+Requires the Android SDK (platform `android-37.2`, set `sdk.dir` in `local.properties` or `$ANDROID_HOME`) and JDK 25 (`JAVA_HOME`). `release` is minified with R8 (`app/proguard-rules.pro`). It is a standard Gradle Android project written in Kotlin (`app/` module), so it also opens in Android Studio. `MorpheRootFix.apk` is signed with the local, git-ignored `debug.keystore`.
 
 ## Usage
 
